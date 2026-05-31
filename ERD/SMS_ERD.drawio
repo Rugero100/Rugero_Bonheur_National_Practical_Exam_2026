@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="SMS ERD" id="sms-erd">
+    <mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- PRODUCT -->
+        <mxCell id="prod" value="PRODUCT" style="shape=table;startSize=30;container=1;collapsible=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="260" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="prod_pk" value="productCode (PK)" style="text;html=1;align=left;spacingLeft=8;fontStyle=4;" vertex="1" parent="prod"><mxGeometry y="30" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_2" value="productName" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="60" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_3" value="category" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="90" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_4" value="quantityInStock" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="120" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_5" value="unitPrice" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="150" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_6" value="supplierName" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="180" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="prod_7" value="dateReceived" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="prod"><mxGeometry y="210" width="260" height="30" as="geometry"/></mxCell>
+
+        <!-- WAREHOUSE -->
+        <mxCell id="wh" value="WAREHOUSE" style="shape=table;startSize=30;container=1;collapsible=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="60" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="wh_pk" value="warehouseCode (PK)" style="text;html=1;align=left;spacingLeft=8;fontStyle=4;" vertex="1" parent="wh"><mxGeometry y="30" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="wh_2" value="warehouseName" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="wh"><mxGeometry y="60" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="wh_3" value="warehouseLocation" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="wh"><mxGeometry y="90" width="260" height="30" as="geometry"/></mxCell>
+
+        <!-- STOCKTRANSACTION -->
+        <mxCell id="txn" value="STOCKTRANSACTION" style="shape=table;startSize=30;container=1;collapsible=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="290" y="420" width="280" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="txn_pk" value="transactionId (PK)" style="text;html=1;align=left;spacingLeft=8;fontStyle=4;" vertex="1" parent="txn"><mxGeometry y="30" width="280" height="30" as="geometry"/></mxCell>
+        <mxCell id="txn_2" value="transactionDate" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="txn"><mxGeometry y="60" width="280" height="30" as="geometry"/></mxCell>
+        <mxCell id="txn_3" value="quantityMoved" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="txn"><mxGeometry y="90" width="280" height="30" as="geometry"/></mxCell>
+        <mxCell id="txn_4" value="transactionType" style="text;html=1;align=left;spacingLeft=8;" vertex="1" parent="txn"><mxGeometry y="120" width="280" height="30" as="geometry"/></mxCell>
+        <mxCell id="txn_5" value="productCode (FK)" style="text;html=1;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="txn"><mxGeometry y="150" width="280" height="30" as="geometry"/></mxCell>
+        <mxCell id="txn_6" value="warehouseCode (FK)" style="text;html=1;align=left;spacingLeft=8;fontStyle=2;" vertex="1" parent="txn"><mxGeometry y="180" width="280" height="30" as="geometry"/></mxCell>
+
+        <!-- Relationships (crow's foot: one-to-many) -->
+        <mxCell id="rel1" value="1 ... M  (is moved in)" style="edgeStyle=entityRelationEdgeStyle;startArrow=ERone;endArrow=ERmany;html=1;rounded=0;" edge="1" parent="1" source="prod" target="txn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="1 ... M  (stores)" style="edgeStyle=entityRelationEdgeStyle;startArrow=ERone;endArrow=ERmany;html=1;rounded=0;" edge="1" parent="1" source="wh" target="txn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
