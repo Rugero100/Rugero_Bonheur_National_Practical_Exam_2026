@@ -1,0 +1,28 @@
+erDiagram
+    PRODUCT ||--o{ STOCKTRANSACTION : "is moved in"
+    WAREHOUSE ||--o{ STOCKTRANSACTION : "stores"
+
+    PRODUCT {
+        varchar productCode PK
+        varchar productName
+        varchar category
+        int quantityInStock
+        decimal unitPrice
+        varchar supplierName
+        date dateReceived
+    }
+
+    WAREHOUSE {
+        varchar warehouseCode PK
+        varchar warehouseName
+        varchar warehouseLocation
+    }
+
+    STOCKTRANSACTION {
+        int transactionId PK
+        date transactionDate
+        int quantityMoved
+        enum transactionType
+        varchar productCode FK
+        varchar warehouseCode FK
+    }
